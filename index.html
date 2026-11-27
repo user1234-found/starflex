@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#10141f">
+    <meta name="description" content="Attrape les étoiles et évite les pièges rouges.">
+    <title>Attrape l'étoile</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <main class="game">
+        <header>
+            <p class="eyebrow">Jeu de réflexes</p>
+            <h1>Attrape l'étoile</h1>
+        </header>
+
+        <details class="rules">
+            <summary>
+                <span>Règles et statistiques</span>
+                <span class="rules-chevron" aria-hidden="true"></span>
+            </summary>
+            <p>Or +1 · bleue +3 · rare +5 · rouge −2. Une mauvaise case fait perdre 1 point.</p>
+            <div class="rule-stats">
+                <span>Précision <strong id="detail-accuracy">100%</strong></span>
+                <span>Erreurs <strong id="detail-misses">0</strong></span>
+                <span>Combo <strong id="detail-combo">0</strong></span>
+                <span>Record combo <strong id="detail-best-combo">0</strong></span>
+            </div>
+        </details>
+
+        <section class="stats" aria-label="Résultats">
+            <div><span>Score</span><strong id="score">0</strong></div>
+            <div><span>Temps</span><strong id="time">30 s</strong></div>
+            <div><span id="record-label">Record normal</span><strong id="best">0</strong></div>
+        </section>
+
+        <section id="final-stats" class="stats final-stats" aria-label="Résultats de fin" hidden>
+            <div><span>Précision</span><strong id="accuracy">100%</strong></div>
+            <div><span>Erreurs</span><strong id="misses">0</strong></div>
+        </section>
+
+        <div class="options">
+            <label for="difficulty">Difficulté
+                <select id="difficulty">
+                    <option value="facile">Facile</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="dur">Dur</option>
+                    <option value="impossible">Impossible</option>
+                </select>
+            </label>
+            <button id="sound" type="button" aria-pressed="false">Son : actif</button>
+        </div>
+
+        <div id="board" class="board" role="group" aria-label="Plateau de jeu"></div>
+
+        <div class="actions">
+            <button id="start" type="button">Lancer</button>
+            <button id="pause" type="button" hidden>Pause</button>
+            <button id="abandon" type="button" hidden>Abandonner</button>
+        </div>
+
+        <p id="combo-display"></p>
+        <p id="message" role="status">Prêt ?</p>
+        <p class="keyboard-hint">Clique sur les étoiles ou utilise les touches 1 à 9 du clavier.</p>
+    </main>
+</body>
+</html>
